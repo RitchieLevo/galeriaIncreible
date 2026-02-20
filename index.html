@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BESTIARY // Galería de Animales Fantásticos</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020510;
+            --cyan: #00f5ff;
+            --magenta: #ff00aa;
+            --violet: #7b2fff;
+            --gold: #ffcc00;
+            --text: #c8d8ff;
+            --card-bg: rgba(10, 15, 40, 0.85);
+            --glow-cyan: 0 0 20px #00f5ff88, 0 0 60px #00f5ff33;
+            --glow-magenta: 0 0 20px #ff00aa88, 0 0 60px #ff00aa33;
+            --glow-violet: 0 0 20px #7b2fff88, 0 0 60px #7b2fff33;
+            --glow-gold: 0 0 20px #ffcc0088, 0 0 60px #ffcc0033;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Animated bg grid */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridDrift 30s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridDrift {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(60px, 60px);
+            }
+        }
+
+        /* Stars */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(1px 1px at 10% 20%, #fff8, transparent),
+                radial-gradient(1px 1px at 30% 60%, #fff5, transparent),
+                radial-gradient(1px 1px at 60% 10%, #fff6, transparent),
+                radial-gradient(1px 1px at 80% 40%, #fff4, transparent),
+                radial-gradient(1px 1px at 50% 80%, #fff7, transparent),
+                radial-gradient(1px 1px at 90% 70%, #fff5, transparent),
+                radial-gradient(1px 1px at 15% 90%, #fff3, transparent),
+                radial-gradient(2px 2px at 70% 50%, #00f5ff44, transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* HEADER */
+        header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+
+        .header-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.5em;
+            color: var(--cyan);
+            text-shadow: var(--glow-cyan);
+            margin-bottom: 16px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 7vw, 5rem);
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 50%, var(--magenta) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px #7b2fff66);
+            animation: titlePulse 4s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 20px #7b2fff55);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 50px #00f5ff77);
+            }
+        }
+
+        .subtitle {
+            margin-top: 14px;
+            font-size: 1rem;
+            letter-spacing: 0.25em;
+            color: rgba(200, 216, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 32px auto 0;
+            max-width: 400px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--cyan));
+        }
+
+        .divider-line:last-child {
+            background: linear-gradient(to left, transparent, var(--cyan));
+        }
+
+        .divider-diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--cyan);
+            transform: rotate(45deg);
+            box-shadow: var(--glow-cyan);
+        }
+
+        /* GALLERY GRID */
+        .gallery {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            padding: 60px 40px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: cardReveal 0.8s ease forwards;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        @keyframes cardReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+            --accent: var(--cyan);
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+            --accent: var(--magenta);
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
+            --accent: var(--violet);
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.4s;
+            --accent: var(--gold);
+        }
+
+        .card:nth-child(5) {
+            animation-delay: 0.5s;
+            --accent: var(--cyan);
+        }
+
+        .card:nth-child(6) {
+            animation-delay: 0.6s;
+            --accent: var(--magenta);
+        }
+
+        .card:nth-child(7) {
+            animation-delay: 0.7s;
+            --accent: var(--violet);
+        }
+
+        .card:nth-child(8) {
+            animation-delay: 0.8s;
+            --accent: var(--gold);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 30%, transparent),
+                0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            filter: saturate(1.2) contrast(1.05);
+            transition: transform 0.6s ease, filter 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.07);
+            filter: saturate(1.5) contrast(1.1) brightness(1.05);
+        }
+
+        /* Gradient overlay */
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70%;
+            background: linear-gradient(to top, rgba(2, 5, 16, 0.97) 0%, rgba(2, 5, 16, 0.5) 60%, transparent 100%);
+            z-index: 2;
+            transition: opacity 0.3s;
+        }
+
+        /* Top scan line effect */
+        .card-scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+            z-index: 4;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-scanline {
+            transform: scaleX(1);
+        }
+
+        .card-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            z-index: 3;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+            border: 1px solid var(--accent);
+            padding: 3px 10px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 20px var(--accent);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: rgba(200, 216, 255, 0.6);
+            transform: translateY(8px);
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover .card-desc {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            transform: translateY(8px);
+            opacity: 0;
+            transition: opacity 0.3s 0.1s ease, transform 0.3s 0.1s ease;
+        }
+
+        .card:hover .card-stats {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-shadow: 0 0 8px var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            color: rgba(200, 216, 255, 0.4);
+            text-transform: uppercase;
+        }
+
+        /* FEATURED CARD (large) */
+        .card.featured {
+            grid-column: span 2;
+        }
+
+        .card.featured .card-image {
+            height: 380px;
+        }
+
+        @media (max-width: 700px) {
+            .card.featured {
+                grid-column: span 1;
+            }
+
+            .gallery {
+                padding: 30px 16px 60px;
+                gap: 18px;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(0, 245, 255, 0.1);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.5rem;
+            letter-spacing: 0.4em;
+            color: rgba(0, 245, 255, 0.3);
+        }
+
+        /* FLOATING PARTICLES */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-20px) translateX(var(--drift));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <header>
+        <div class="header-label">// ARCHIVO CLASIFICADO — SECTOR FANTASÍA //</div>
+        <h1>BESTIARIO<br>FANTÁSTICO</h1>
+        <p class="subtitle">Criaturas del Más Allá · Expediente 2077</p>
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-diamond"></div>
+            <div class="divider-line"></div>
+        </div>
+    </header>
+
+    <div class="gallery">
+
+        <!-- 1. Dragón -->
+        <div class="card featured">
+            <div class="card-scanline"></div>
+            <img class="card-image"
+                src="imagenes/animal1.png"
+                alt="Dragón"
+                onerror="this.src='https://images.unsplash.com/photo-1519638399535-1b036603ac77?w=900&auto=format&fit=crop'">
+            <div class="card-overlay"></div>
+            <div class="card-body">
+                <div class="card-tag">Especie Alpha</div>
+                <div class="card-title">Dragón de las Tormentas</div>
+                <div class="card-desc">Señor del fuego y el trueno. Sus escamas absorben la luz solar para potenciar el
+                    aliento de plasma. Avistado en el volcán Nexor por última vez en el año 2041.</div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">Poder</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.2km</div>
+                        <div class="stat-label">Envergadura</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Ígneo</div>
+                        <div class="stat-label">Elemento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Fénix -->
+        <div class="card">
+            <div class="card-scanline"></div>
+            <img class="card-image"
+                src="imagenes/animal2.png"
+                alt="Fénix"
+                onerror="this.src='https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&auto=format&fit=crop'">
+            <div class="card-overlay"></div>
+            <div class="card-body">
+                <div class="card-tag">Inmortal</div>
+                <div class="card-title">Fénix Solar</div>
+                <div class="card-desc">Ave de renacimiento eterno. Cada muerte genera una explosión de energía fotónica
+                    de 300 megajoules.</div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">Vidas</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Solar</div>
+                        <div class="stat-label">Elemento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Unicornio -->
+        <div class="card">
+            <div class="card-scanline"></div>
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=600&auto=format&fit=crop"
+                alt="Unicornio"
+                onerror="this.src='https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=600&auto=format&fit=crop'">
+            <div class="card-overlay"></div>
+            <div class="card-body">
+                <div class="card-tag">Mítico</div>
+                <div class="card-title">Unicornio Cuántico</div>
+                <div class="card-desc">Su cuerno emite radiación sanadora de frecuencia 432Hz. Capaz de atravesar
+                    dimensiones paralelas.</div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-value">9</div>
+                        <div class="stat-label">Dimensiones</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Luz</div>
+                        <div class="stat-label">Elemento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Grifo -->
+        <div class="card">
+            <div class="card-scanline"></div>
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600&auto=format&fit=crop"
+                alt="Grifo"
+                onerror="this.src='https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=600&auto=format&fit=crop'">
+            <div class="card-overlay"></div>
+            <div class="card-body">
+                <div class="card-tag">Guardián</div>
+                <div class="card-title">Grifo Estelar</div>
+                <div class="card-desc">Guardián de los portales interdimensionales. Mezcla de águila cósmica y león de
+                    antimateria.</div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-value">Mach 3</div>
+                        <div class="stat-label">Velocidad</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Viento</div>
+                        <div class="stat-label">Elemento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Kraken -->
+        <div class="card featured">
+            <div class="card-scanline"></div>
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=900&auto=format&fit=crop" alt="Kraken"
+                onerror="this.src='https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=900&auto=format&fit=crop'">
+            <div class="card-overlay"></div>
+            <div class="card-body">
+                <div class="card-tag">Abismo</div>
+                <div class="card-title">Kraken Abismal</div>
+                <div class="card-desc">Terror de los océanos profundos. Sus tentáculos generan campos electromagnéticos
+                    que inutilizan cualquier embarcación en un radio de 5km. Habita a -11,000m de profundidad.</div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-value">800t</div>
+                        <div class="stat-label">Masa</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">5km</div>
+                        <div class="stat-label">Radio EMP</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Agua</div>
+                        <div class="stat-label">Elemento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Basilisco -->
+        <div class="card">
+            <div class="card-scanline"></div>
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?w=600&auto=format&fit=crop"
+                alt="Basilisco"
+                onerror="this.src='https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=600&auto=format&fit=crop'">
+            <div class="card-overlay"></div>
+            <div class="card-body">
+                <div class="card-tag">Letal</div>
+                <div class="card-title">Basilisco Neon</div>
+                <div class="card-desc">Depredador de realidades. Su mirada emite pulsos de energía que petrifican la
+                    materia a nivel subatómico.</div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Letal</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Sombra</div>
+                        <div class="stat-label">Elemento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Pegaso -->
+        <div class="card">
+            <div class="card-scanline"></div>
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=600&auto=format&fit=crop" alt="Pegaso">
+            <div class="card-overlay"></div>
+            <div class="card-body">
+                <div class="card-tag">Celestial</div>
+                <div class="card-title">Pegaso Nebular</div>
+                <div class="card-desc">Viajero entre estrellas. Sus alas de plasma le permiten atravesar el vacío del
+                    espacio con inmunidad cósmica.</div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-value">0.8c</div>
+                        <div class="stat-label">Velocidad</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Éter</div>
+                        <div class="stat-label">Elemento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        BESTIARIO FANTÁSTICO · ARCHIVO INTERDIMENSIONAL · TODOS LOS DERECHOS RESERVADOS · 2077
+    </footer>
+
+    <script>
+        // Generate particles
+        const container = document.getElementById('particles');
+        const colors = ['#00f5ff', '#ff00aa', '#7b2fff', '#ffcc00'];
+        for (let i = 0; i < 35; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const left = Math.random() * 100;
+            const duration = 8 + Math.random() * 15;
+            const delay = Math.random() * 15;
+            const drift = (Math.random() - 0.5) * 200;
+            p.style.cssText = `
+      left: ${left}%;
+      background: ${color};
+      box-shadow: 0 0 6px ${color};
+      animation-duration: ${duration}s;
+      animation-delay: -${delay}s;
+      --drift: ${drift}px;
+      width: ${1 + Math.random() * 2}px;
+      height: ${1 + Math.random() * 2}px;
+    `;
+            container.appendChild(p);
+        }
+    </script>
+</body>
+
+</html>
